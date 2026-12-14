@@ -1,0 +1,53 @@
+erDiagram
+    dim_date ||--o{ fact_events : "date_key"
+    dim_person ||--o{ fact_events : "person_key"
+    dim_item ||--o{ fact_events : "item_key"
+    dim_branch ||--o{ fact_events : "branch_key"
+    dim_branch ||--o{ dim_person : "branch_key"
+
+    dim_date {
+        INTEGER date_key PK "YYYYMMDD"
+        DATE full_date UK
+        SMALLINT year
+        SMALLINT quarter
+        SMALLINT month
+        VARCHAR month_name
+        SMALLINT day_of_week
+        BOOLEAN is_weekend
+    }
+
+    dim_branch {
+        INTEGER branch_key PK
+        VARCHAR branch_name UK
+        VARCHAR district
+    }
+
+    dim_item {
+        INTEGER item_key PK "surroqat"
+        INTEGER item_id UK "təbii açar"
+        VARCHAR title
+        CHAR category "A/B/C/D"
+        DECIMAL list_price
+    }
+
+    dim_person {
+        INTEGER person_key PK "surroqat, SCD2 versiyası"
+        INTEGER person_id "təbii açar"
+        VARCHAR name
+        INTEGER branch_key FK
+        VARCHAR plan "standart/premium"
+        DATE valid_from
+        DATE valid_to
+        BOOLEAN is_current
+    }
+
+    fact_events {
+        INTEGER event_id PK
+        INTEGER date_key FK
+        INTEGER person_key FK
+        INTEGER item_key FK
+        INTEGER branch_key FK
+        SMALLINT quantity
+        DECIMAL unit_price
+        DECIMAL amount
+    }
