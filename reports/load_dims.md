@@ -7,4 +7,4 @@
 | dim_item | 300 |
 | dim_person | 800 |
 
-Müddət: 1.15 san
+Müddət: 1.04 san

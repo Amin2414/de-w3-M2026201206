@@ -1,7 +1,7 @@
 ### 5(a) — indekslərlə
 
 ╭─ Summary ───────────╮
-│ Total Time: 0.0069s │
+│ Total Time: 0.0073s │
 ╰─────────────────────╯
 ╭─ Projection ──────────────────────────────────────────────────────────╮
 │ Projections:                                                          │
@@ -32,7 +32,7 @@
 ╭─ Window ──────────────────────────┴───────────────────────────────────╮
 │ Projections:                                                          │
 │ sum(gelir) OVER (PARTITION BY year, month)                            │
-│ 33 rows                                                           0µs │
+│ 33 rows                                                        10.0ms │
 ╰───────────────────────────────────┬───────────────────────────────────╯
 ╭─ Projection ──────────────────────┴───────────────────────────────────╮
 │ Projections: #0, #1, #2, finalize(#3), finalize(#4), finalize(#5)     │
@@ -108,7 +108,7 @@
 ### 5(a) — indekslər silinmiş
 
 ╭─ Summary ───────────╮
-│ Total Time: 0.0061s │
+│ Total Time: 0.0079s │
 ╰─────────────────────╯
 ╭─ Projection ──────────────────────────────────────────────────────────╮
 │ Projections:                                                          │
@@ -139,7 +139,7 @@
 ╭─ Window ──────────────────────────┴───────────────────────────────────╮
 │ Projections:                                                          │
 │ sum(gelir) OVER (PARTITION BY year, month)                            │
-│ 33 rows                                                           0µs │
+│ 33 rows                                                        10.0ms │
 ╰───────────────────────────────────┬───────────────────────────────────╯
 ╭─ Projection ──────────────────────┴───────────────────────────────────╮
 │ Projections: #0, #1, #2, finalize(#3), finalize(#4), finalize(#5)     │
@@ -215,7 +215,7 @@
 ### Nöqtəvi filtr — indekssiz
 
 ╭─ Summary ───────────╮
-│ Total Time: 0.0007s │
+│ Total Time: 0.0005s │
 ╰─────────────────────╯
 ╭─ Projection ─────────────────────╮
 │ Projections: ziyaret, gelir      │
@@ -271,7 +271,7 @@
 ### 10M — 1 üzv, indekssiz
 
 ╭─ Summary ───────────╮
-│ Total Time: 0.0061s │
+│ Total Time: 0.0060s │
 ╰─────────────────────╯
 ╭─ Projection ─────────────────────╮
 │ Projections: ziyaret, gelir      │
@@ -299,7 +299,7 @@
 ### 10M — 1 üzv, idx_huge_person
 
 ╭─ Summary ───────────╮
-│ Total Time: 0.0262s │
+│ Total Time: 0.0260s │
 ╰─────────────────────╯
 ╭─ Projection ─────────────────────╮
 │ Projections: ziyaret, gelir      │

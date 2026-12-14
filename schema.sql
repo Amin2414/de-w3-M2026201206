@@ -1,7 +1,7 @@
 -- ============================================================================
 --  Həftə 3 — Ulduz sxemi (star schema) DDL
 --  Domen: fitnes klubu — üzv (person) / məşq (item) / ziyarət (event)
---  Tələbə ID: M2026201206 · Qrup: M656a · DB: DuckDB 2.0
+--  Tələbə ID: M2026201206 · Qrup: M656a2 · DB: DuckDB 2.0
 --
 --  Dənəvərlik (grain): fact_events-də BİR SƏTİR = BİR ziyarət qeydi
 --  (bir üzvün bir məşqə bir gündə bir filialda gəlişi;

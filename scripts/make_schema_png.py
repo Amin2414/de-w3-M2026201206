@@ -131,7 +131,7 @@ def main() -> None:
             ha="center", va="top", fontsize=9.2, color="#444444")
 
     ax.text(0.012, 0.012,
-            "Tələbə ID: M2026201206 · Qrup: M656a · schema.sql + docs/schema.mmd ilə sinxron",
+            "Tələbə ID: M2026201206 · Qrup: M656a2 · schema.sql + docs/schema.mmd ilə sinxron",
             ha="left", va="bottom", fontsize=8.2, color="#666666")
 
     out = w3.ROOT / "docs" / "schema.png"

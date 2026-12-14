@@ -14,7 +14,7 @@ from sqlalchemy import create_engine, text
 SID = "M2026201206"          # tələbə ID-si (ekran görüntülərində və hesabatda)
 DATA_ID = 2026201206         # generator yalnız int qəbul edir
 DOMAIN = "fitnes"            # sid % 4 = 2 -> (fitnes, üzv, məşq, ziyarət)
-GROUP = "M656a"
+GROUP = "M656a2"
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"

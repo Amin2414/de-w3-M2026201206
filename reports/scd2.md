@@ -78,4 +78,4 @@
 | 765 | 2026-09-01 | Binəqədi/standart → Binəqədi/premium |
 | 776 | 2026-10-01 | Binəqədi/standart → Səbail/premium |
 
-Müddət: 0.43 san
+Müddət: 0.42 san
