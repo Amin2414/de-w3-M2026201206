@@ -111,9 +111,12 @@ Bütün `INSERT`-lər Python + SQLAlchemy ilə və **parametrli** gedir; hər sk
 
 | Mərhələ | Nə edir | Müddət |
 |---|---|---:|
-| `01_load_dims.py` | DDL + `dim_date`, `dim_branch`, `dim_item`, `dim_person` (ilk versiya) | 1.37 san |
-| `02_scd2.py` | 46 dəyişikliyi SCD 2 kimi tətbiq edir | 0.60 san |
-| `03_load_fact.py` | staging → `fact_events` (set-based `INSERT … SELECT`) | 1.88 san |
+| `01_load_dims.py` | DDL + `dim_date`, `dim_branch`, `dim_item`, `dim_person` (ilk versiya) | 1.15 san |
+| `02_scd2.py` | 46 dəyişikliyi SCD 2 kimi tətbiq edir | 0.43 san |
+| `03_load_fact.py` | staging → `fact_events` (set-based `INSERT … SELECT`) | 1.45 san |
+
+> Müddətlər sonuncu ölçmədəndir (`reports/*.md`); maşından və keş vəziyyətindən asılı olaraq
+> ±30% dəyişir. Ekran görüntülərindəki rəqəmlər həmin ölçmənin özüdür.
 
 `dim_date` bir sorğu ilə dolur (təqvim cədvəlini Python dövrü ilə qurmuruq):
 
@@ -127,10 +130,10 @@ FROM range(CAST(:start AS DATE), CAST(:end AS DATE) + INTERVAL 1 DAY, INTERVAL 1
 
 | Üsul | Ölçmə | 25 000 sətir üçün |
 |---|---|---:|
-| `INSERT … SELECT` (set-based) | 0.09 san | **0.09 san** |
-| `executemany` (sətir-sətir) | 1.36 san / 2 000 sətir | ~17 san |
+| `INSERT … SELECT` (set-based) | 0.07 san | **0.07 san** |
+| `executemany` (sətir-sətir) | 1.07 san / 2 000 sətir | ~13 san |
 
-Fərq **~181x**-dir. Dərslikdəki "böyük həcmdə `to_sql` yavaşdır, `COPY`/set-based sürətlidir"
+Fərq **~190x**-dir (ölçmələr arası 180–230x aralığında dəyişir). Dərslikdəki "böyük həcmdə `to_sql` yavaşdır, `COPY`/set-based sürətlidir"
 qeydi öz datamda təsdiqləndi (`reports/insert_bench.md`). Fakt sətri SCD 2 versiyasına
 tarix aralığı ilə bağlanır:
 
@@ -278,17 +281,22 @@ Tam planlar: `reports/explain_plans.txt`.
 
 | Hal | Sorğu | Median | Plan |
 |---|---|---:|---|
-| indekslərlə (`idx_fact_date`, `idx_fact_branch`) | 5(a) | 9.50 ms | Sequential Scan |
-| indekssiz | 5(a) | 8.70 ms | Sequential Scan |
-| indekssiz | `person_key = 442` (25k) | 0.90 ms | Index Scan |
-| `idx_fact_person` ilə | `person_key = 442` (25k) | 0.60 ms | Index Scan |
+| indekslərlə (`idx_fact_date`, `idx_fact_branch`) | 5(a) | 8.30 ms | Sequential Scan |
+| indekssiz | 5(a) | 7.20 ms | Sequential Scan |
+| indekssiz | `person_key = 442` (25k) | 0.80 ms | Index Scan |
+| `idx_fact_person` ilə | `person_key = 442` (25k) | 0.50 ms | Index Scan |
+| indekssiz | 10 mln sətirdə 1 sətir (üzv+gün+məşq) | 7.50 ms | Sequential Scan |
+| `idx_huge_person` ilə | 10 mln sətirdə 1 sətir (üzv+gün+məşq) | 6.00 ms | Sequential Scan |
 | indekssiz | 10 mln sətirdə 1 üzv (~8 800 sətir) | 6.60 ms | Sequential Scan |
-| `idx_huge_person` ilə | 10 mln sətirdə 1 üzv (~8 800 sətir) | 28.90 ms | Index Scan |
+| `idx_huge_person` ilə | 10 mln sətirdə 1 üzv (~8 800 sətir) | 26.70 ms | Index Scan |
+
+> Median dəyərlər; təkrar ölçmələrdə ±10–20% dəyişir (5(a) 7–12 ms, 8 800 sətirlik filtr
+> indekslə 25–29 ms). Rəqəmlər `reports/explain.md` ilə eynidir.
 
 **Şərhi (bu, gözlənilməz nəticədir və düzgün izahı var):** DuckDB sütun əsaslı bazadır və
 `SUM`/`COUNT` üçün bütün sütunu vektorlaşdırılmış şəkildə oxuyur; ART indeksi isə sətir-sətir
 müraciət tələb edir. Ona görə 5(a)-da plan ümumiyyətlə dəyişmir, 10 mln sətirdə isə indeks
-sorğunu **4.4x yavaşladır** (6.6 → 28.9 ms) — filtr 8 800 sətri seçir, seçicilik aşağıdır.
+sorğunu **4.0x yavaşladır** (6.6 → 26.7 ms) — filtr 8 800 sətri seçir, seçicilik aşağıdır.
 İndeks yalnız tək-sətir nöqtəvi axtarışda (PK, `event_id`) üstünlük verir.
 
 **Nəticə:** "hər sütuna indeks qoy" stereotipi yanlışdır; dərslikdəki "indeksin təsirini

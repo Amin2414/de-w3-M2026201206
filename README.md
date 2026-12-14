@@ -2,6 +2,8 @@
 
 **Rahim** · ID **M2026201206** · qrup **M656a** · AzTU, Python ilə Data Mühəndisliyi
 
+Repo: <https://github.com/Amin2414/de-w3-M2026201206>
+
 Fərdi data: `2026201206 % 4 = 2` → domen **fitnes** (üzv / məşq / ziyarət),
 filiallar **Səbail, Xətai, Binəqədi**.
 
@@ -83,6 +85,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\capture_shots.ps1
 
 ## Əl ilə çəkilmiş sxem
 
-Tapşırığın tələbi ilə ulduz sxemi kağızda əl ilə çəkilib, küncündə ad, ID və tarix əl yazısı
-ilə — şəkil `screenshots/00_sxem_el_ile.jpg` kimi repoya əlavə olunur. Kod analoqu
-`docs/schema.png`-dir.
+Tapşırığın tələbi ilə ulduz sxemi kağızda əl ilə çəkilməli, küncündə ad, ID və tarix əl
+yazısı ilə göstərilməlidir. Şəkil `screenshots/00_sxem_el_ile.jpg` adı ilə repoya əlavə
+olunur; bu, tələbənin özünün etməli olduğu yeganə addımdır (təlimat:
+`screenshots/00_sxem_el_ile_QEYD.txt`). Kod analoqu `docs/schema.png`-dir.

@@ -1,0 +1,30 @@
+BU QOVLUQDA ƏL İLƏ ÇƏKİLMİŞ ULDUZ SXEMİ ŞƏKLİ ÇATIŞMIR — ONU TƏLƏBƏ ÖZÜ ƏLAVƏ ETMƏLİDİR
+=========================================================================================
+
+Səbəb: tapşırıqda sxemin kağızda əl ilə çəkilib fotoqrafiya / skan kimi
+təqdim olunması tələb olunur. Kompüterlə çəkilmiş şəkil (docs/schema.png)
+bu tələbi ödəmir, çünki müəllim əl işini yoxlayır.
+
+NƏ ETMƏLİ:
+  1. A4 vərəq götür (qələm və ya qara qələm).
+  2. Ortada fact_events (ulduzun mərkəzi), ətrafında 4 ölçü cədvəli:
+        dim_date, dim_branch, dim_item, dim_person
+     Hər cədvəlin içində açarları yaz (PK, FK), oxlarla birləşdir:
+        fact_events.date_key   -> dim_date.date_key
+        fact_events.branch_key -> dim_branch.branch_key
+        fact_events.item_key   -> dim_item.item_key
+        fact_events.person_key -> dim_person.person_key
+        dim_person.branch_key  -> dim_branch.branch_key  (qar dənəciyi / snowflake)
+  3. Küncdə əl ilə yaz:  Rahim · M2026201206 · M656a · <tarix>
+     (ad, ID və tarix mütləq əl ilə — bu, işin sənə aid olduğunu sübut edir)
+  4. Telefonla yaxşı işıqda şəkil çək (bütün vərəq görünsün, kəskin olsun).
+  5. Faylı bu qovluğa at və adını dəyiş:
+        screenshots/00_sxem_el_ile.jpg
+  6. Commit et:
+        git add screenshots/00_sxem_el_ile.jpg
+        git commit -m "Sxem: el ile cekilmis ulduz sxemi (foto)"
+        git push
+
+Kömək üçün: docs/schema.png (kompüter versiyası) və docs/schema.mmd (Mermaid
+mənbəyi) repo-dadır — kağıza köçürərkən onlara baxa bilərsən, lakin kağızda
+öz əlinlə çəkməlisən.
