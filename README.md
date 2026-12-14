@@ -1,6 +1,6 @@
 # Həftə 3 — Ulduz sxemi və analitik SQL (fitnes klubu)
 
-**Amin** · ID **M2026201206** · qrup **M656a** · AzTU, Python ilə Data Mühəndisliyi
+**Amin İsmayılov** · ID **M2026201206** · qrup **M656a** · AzTU, Python ilə Data Mühəndisliyi
 
 Repo: <https://github.com/Amin2414/de-w3-M2026201206>
 
