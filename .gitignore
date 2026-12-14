@@ -1,0 +1,15 @@
+# Xam data və baza repoya yüklənmir — hər ikisi generator + skriptlərlə bərpa olunur.
+data/
+db/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Redaktor / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini

@@ -1,0 +1,15 @@
+﻿[sqlfluff]
+templater = placeholder
+dialect = duckdb
+max_line_length = 110
+
+# RF02: bind parametrləri (`:plan`, `:ay_from`) sqlfluff-a sütun adı kimi görünür,
+#       ona görə "qualify et" xəbərdarlığı yalançıdır.
+# AM06: `GROUP BY 1` və sütun adı qarışığı — CTE-lərdə qəsdən istifadə olunur.
+exclude_rules = references.qualification, ambiguous.column_references
+
+[sqlfluff:templater:placeholder]
+param_style = colon
+
+[sqlfluff:rules:capitalisation.keywords]
+capitalisation_policy = upper

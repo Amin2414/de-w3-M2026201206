@@ -1,0 +1,6 @@
+duckdb==2.0.1
+duckdb-engine==0.17.0
+SQLAlchemy==2.1.10
+pandas==3.1.0
+matplotlib==3.11.2
+sqlfluff==4.6.0
