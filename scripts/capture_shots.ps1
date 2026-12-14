@@ -140,6 +140,12 @@ Write-Host ('[ ' + (whoami) + '  |  ' + (Get-Date -Format 'dd.MM.yyyy HH:mm') + 
     [Win32Cap]::ShowWindow($h, 9) | Out-Null
     [Win32Cap]::SetForegroundWindow($h) | Out-Null
 
+    # Təsadüfi açılmış kontekst menyusunu bağla
+    Add-Type -AssemblyName System.Windows.Forms -ErrorAction SilentlyContinue
+    Start-Sleep -Milliseconds 300
+    [System.Windows.Forms.SendKeys]::SendWait("{ESC}")
+    Start-Sleep -Milliseconds 200
+
     # Pəncərəni şaquli olaraq böyüt ki, başlıq + nəticə bir ekrana sığsın
     $r0 = New-Object Win32Cap+RECT
     [Win32Cap]::GetWindowRect($h, [ref]$r0) | Out-Null

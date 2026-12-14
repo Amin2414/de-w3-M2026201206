@@ -19,6 +19,7 @@ filiallar **Səbail, Xətai, Binəqədi**.
 | [`DECISIONS.md`](DECISIONS.md) | 8 qərar: dənəvərlik, surroqat açar, SCD tipi, DuckDB, ETL sırası, qiymət, indeks, `dim_date` |
 | [`AI_USAGE.md`](AI_USAGE.md) | AI-dan harada istifadə olundu, hansı səhvlər tapıldı |
 | [`docs/schema.png`](docs/schema.png) | sxemin kodla çəkilmiş versiyası (`docs/schema.mmd` — Mermaid mənbəyi) |
+| [`docs/mudafie.md`](docs/mudafie.md) | müdafiəyə hazırlıq: hər sorğuda hansı sətri dəyişmək lazımdır |
 | [`screenshots/`](screenshots) | terminal sübutları: hər birində `whoami`, tarix, ID |
 
 ## Nəticələr bir baxışda
