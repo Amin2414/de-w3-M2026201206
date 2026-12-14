@@ -1,6 +1,6 @@
 # Həftə 3 — Ulduz sxemi və analitik SQL
 
-**Tələbə:** Rahim · **ID:** M2026201206 · **Qrup:** M656a
+**Tələbə:** Amin · **ID:** M2026201206 · **Qrup:** M656a
 **Domen:** fitnes klubu — *üzv / məşq / ziyarət* (`2026201206 % 4 = 2`)
 **Filiallar:** Səbail, Xətai, Binəqədi
 **Baza:** DuckDB 2.0 (`db/w3.duckdb`), DDL — `schema.sql`, sorğular — `queries/`

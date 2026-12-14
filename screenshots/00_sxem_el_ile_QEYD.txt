@@ -15,7 +15,7 @@ NƏ ETMƏLİ:
         fact_events.item_key   -> dim_item.item_key
         fact_events.person_key -> dim_person.person_key
         dim_person.branch_key  -> dim_branch.branch_key  (qar dənəciyi / snowflake)
-  3. Küncdə əl ilə yaz:  Rahim · M2026201206 · M656a · <tarix>
+  3. Küncdə əl ilə yaz:  Amin · M2026201206 · M656a · <tarix>
      (ad, ID və tarix mütləq əl ilə — bu, işin sənə aid olduğunu sübut edir)
   4. Telefonla yaxşı işıqda şəkil çək (bütün vərəq görünsün, kəskin olsun).
   5. Faylı bu qovluğa at və adını dəyiş:
