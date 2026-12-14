@@ -86,7 +86,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\capture_shots.ps1
 
 ## Əl ilə çəkilmiş sxem
 
-Tapşırığın tələbi ilə ulduz sxemi kağızda əl ilə çəkilməli, küncündə ad, ID və tarix əl
-yazısı ilə göstərilməlidir. Şəkil `screenshots/00_sxem_el_ile.jpg` adı ilə repoya əlavə
-olunur; bu, tələbənin özünün etməli olduğu yeganə addımdır (təlimat:
-`screenshots/00_sxem_el_ile_QEYD.txt`). Kod analoqu `docs/schema.png`-dir.
+Tapşırığın tələbi ilə ulduz sxemi kağızda əl ilə çəkilib: mərkəzdə `fact_events`, ətrafında
+4 ölçü, PK/FK işarələri, qarğa ayağı ilə kardinallıq, dənəvərlik cümləsi və rəqəmlər.
+Küncündə ad, ID və tarix **əl yazısı** ilə göstərilib.
+Foto: [`screenshots/00_sxem_el_ile.jpg`](screenshots/00_sxem_el_ile.jpg).
+Kod analoqu `docs/schema.png`-dir.

@@ -380,9 +380,8 @@ SCD 1 onu itirir; indeks həmişə kömək etmir — ölçmək lazımdır.
 
 ## 11. Məhdudiyyətlər və təhvil
 
-- **Əl ilə çəkilmiş sxem** ayrıca fiziki işdir: kağızda çəkilir, küncündə ad, ID və tarix
-  **əl yazısı** ilə olur, şəkli `screenshots/00_sxem_el_ile.jpg` kimi repoya əlavə olunur.
-  Kod analoqu `docs/schema.png`-dir (§2.1).
+- **Əl ilə çəkilmiş sxem** kağızda yerinə yetirilib: küncündə ad, ID və tarix **əl yazısı**
+  ilə, foto `screenshots/00_sxem_el_ile.jpg` kimi repodadır. Kod analoqu `docs/schema.png`-dir (§2.1).
 - **PostgreSQL** bu maşında yoxdur; DB kimi DuckDB seçildi (tapşırıq icazə verir). DDL
   standart SQL-dir, PostgreSQL-ə keçid üçün yalnız `nextval` → `SERIAL`/`IDENTITY` dəyişməlidir.
 - `data/` və `db/` repoya yüklənmir (xam data tələbəyə məxsusdur və həcmlidir); baza
