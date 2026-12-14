@@ -1,0 +1,324 @@
+### 5(a) — indekslərlə
+
+╭─ Summary ───────────╮
+│ Total Time: 0.0069s │
+╰─────────────────────╯
+╭─ Projection ──────────────────────────────────────────────────────────╮
+│ Projections:                                                          │
+│ __internal_decompress_integral_smallint(#0, 2026),                    │
+│ CAST(#1 AS SMALLINT), __internal_decompress_string(#2), #3, #4, #5,   │
+│ #6                                                                    │
+│ 33 rows                                                           0µs │
+╰───────────────────────────────────┬───────────────────────────────────╯
+╭─ Order By ────────────────────────┴───────────────────────────────────╮
+│ Order By: il ASC, ay ASC, #7 DESC, filial ASC                         │
+│ 33 rows                                                           0µs │
+╰───────────────────────────────────┬───────────────────────────────────╯
+╭─ Projection ──────────────────────┴───────────────────────────────────╮
+│ Projections:                                                          │
+│ __internal_compress_integral_utinyint(#0, 2026), CAST(#1 AS TINYINT), │
+│ __internal_compress_string_uhugeint(#2), #3, #4, #5, #6, #7           │
+│ 33 rows                                                           0µs │
+╰───────────────────────────────────┬───────────────────────────────────╯
+╭─ Projection ──────────────────────┴───────────────────────────────────╮
+│ Projections: il, ay, filial, hadise_sayi, giris_sayi, gelir_azn,      │
+│              ay_payi_pct, gelir                                       │
+│ 33 rows                                                           0µs │
+╰───────────────────────────────────┬───────────────────────────────────╯
+╭─ Projection ──────────────────────┴───────────────────────────────────╮
+│ Projections: #0, #1, #2, #3, #4, #5, #6                               │
+│ 33 rows                                                           0µs │
+╰───────────────────────────────────┬───────────────────────────────────╯
+╭─ Window ──────────────────────────┴───────────────────────────────────╮
+│ Projections:                                                          │
+│ sum(gelir) OVER (PARTITION BY year, month)                            │
+│ 33 rows                                                           0µs │
+╰───────────────────────────────────┬───────────────────────────────────╯
+╭─ Projection ──────────────────────┴───────────────────────────────────╮
+│ Projections: #0, #1, #2, finalize(#3), finalize(#4), finalize(#5)     │
+│ 33 rows                                                           0µs │
+╰───────────────────────────────────┬───────────────────────────────────╯
+╭─ Projection ──────────────────────┴───────────────────────────────────╮
+│ Projections:                                                          │
+│ __internal_decompress_integral_smallint(#0, 2026),                    │
+│ CAST(#1 AS SMALLINT), __internal_decompress_string(#2), #3, #4, #5    │
+│ 33 rows                                                           0µs │
+╰───────────────────────────────────┬───────────────────────────────────╯
+╭─ Hash Group By ───────────────────┴───────────────────────────────────╮
+│ Groups: #0, #1, #2                                                    │
+│ Aggregates: combine_aggr(#3), combine_aggr(#4), combine_aggr(#5)      │
+│ 33 rows                                                           0µs │
+╰───────────────────────────────────┬───────────────────────────────────╯
+╭─ Projection ──────────────────────┴───────────────────────────────────╮
+│ Projections: year, month, #2, #3, #4, #5                              │
+│ 924 rows                                                          0µs │
+╰───────────────────────────────────┬───────────────────────────────────╯
+╭─ Projection ──────────────────────┴───────────────────────────────────╮
+│ Projections:                                                          │
+│ #1, CAST(#0 AS TINYINT), __internal_compress_string_uhugeint(#2), #3, │
+│ #4, #5                                                                │
+│ 924 rows                                                          0µs │
+╰───────────────────────────────────┬───────────────────────────────────╯
+╭─ Hash Join ───────────────────────┴───────────────────────────────────╮
+│ Join Type: INNER                                                      │
+│ Conditions: date_key = #0                                             │
+│ 924 rows                                                          0µs │
+╰───────────────────────────────────┬───────────────────────────────────╯
+                                    ├──────────────────────────────────────────────────────────────────╮
+╭─ Projection ──────────────────────┴───────────────────────────────────╮  ╭─ Projection ──────────────┴───────────────────────────╮
+│ Projections:                                                          │  │ Projections:                                          │
+│ #0, #2, __internal_compress_integral_utinyint(#1, 2026)               │  │ __internal_decompress_integral_integer(#0, 20260101), │
+│ 332 rows                                                          0µs │  │ __internal_decompress_string(#1), #2, #3, #4          │
+╰───────────────────────────────────┬───────────────────────────────────╯  │ 924 rows                                          0µs │
+╭─ Table Scan ──────────────────────┴───────────────────────────────────╮  ╰───────────────────────────┬───────────────────────────╯
+│ Table: w3.main.dim_date                                               │  ╭─ Hash Group By ───────────┴───────────────────────────╮
+│ Type: Sequential Scan                                                 │  │ Groups: #0, #1                                        │
+│ Projections: date_key, year, month                                    │  │ Aggregates: count_star() EXPORT_STATE,                │
+│ Filters: date_key <= 20261128                                         │  │             sum(#2) EXPORT_STATE,                     │
+│ Dynamic Filters:                                                      │  │             sum(#3) EXPORT_STATE                      │
+│ optional: (date_key >= 20260101) AND optional: (date_key <= 20261128) │  │ 924 rows                                          0µs │
+│ Row Groups Scanned: 1 / 1                                             │  ╰───────────────────────────┒┎──────────────────────────╯
+│ 332 rows                                                          0µs │  ╭─ Projection ──────────────┚┖──────────────────────────╮
+╰───────────────────────────────────────────────────────────────────────╯  │ Projections: #0, #3, quantity, amount                 │
+                                                                           │ 25,000 rows                                       0µs │
+                                                                           ╰───────────────────────────┒┎──────────────────────────╯
+                                                                           ╭─ Projection ──────────────┚┖──────────────────────────╮
+                                                                           │ Projections:                                          │
+                                                                           │ __internal_compress_integral_usmallint(#0, 20260101), │
+                                                                           │ #1, #2, __internal_compress_string_uhugeint(#3)       │
+                                                                           │ 25,000 rows                                       0µs │
+                                                                           ╰───────────────────────────┒┎──────────────────────────╯
+                                                                           ╭─ Hash Join ───────────────┚┖──────────────────────────╮
+                                                                           │ Join Type: INNER                                      │
+                                                                           │ Conditions: branch_key = branch_key                   │
+                                                                           │ 25,000 rows                                       0µs │
+                                                                           ╰───────────────────────────┰┰──────────────────────────╯
+                                                                                                       ┃┠───────────────────────────────────────────╮
+                                                                           ╭─ Table Scan ──────────────┚┖──────────────────────────╮  ╭─ Table Scan ┴─────────────╮
+                                                                           │ Table: w3.main.fact_events                            │  │ Table: w3.main.dim_branch │
+                                                                           │ Type: Sequential Scan                                 │  │ Type: Sequential Scan     │
+                                                                           │ Projections: date_key, branch_key, quantity, amount   │  │ Projections: branch_key,  │
+                                                                           │ Dynamic Filters:                                      │  │              branch_name  │
+                                                                           │ optional: branch_key IN PRF(branch_key)               │  │ Row Groups Scanned: 1 / 1 │
+                                                                           │ Row Groups Scanned: 1 / 1                             │  │ 3 rows                0µs │
+                                                                           │ 25,000 rows                                       0µs │  ╰───────────────────────────╯
+                                                                           ╰───────────────────────────────────────────────────────╯
+
+
+### 5(a) — indekslər silinmiş
+
+╭─ Summary ───────────╮
+│ Total Time: 0.0061s │
+╰─────────────────────╯
+╭─ Projection ──────────────────────────────────────────────────────────╮
+│ Projections:                                                          │
+│ __internal_decompress_integral_smallint(#0, 2026),                    │
+│ CAST(#1 AS SMALLINT), __internal_decompress_string(#2), #3, #4, #5,   │
+│ #6                                                                    │
+│ 33 rows                                                           0µs │
+╰───────────────────────────────────┬───────────────────────────────────╯
+╭─ Order By ────────────────────────┴───────────────────────────────────╮
+│ Order By: il ASC, ay ASC, #7 DESC, filial ASC                         │
+│ 33 rows                                                           0µs │
+╰───────────────────────────────────┬───────────────────────────────────╯
+╭─ Projection ──────────────────────┴───────────────────────────────────╮
+│ Projections:                                                          │
+│ __internal_compress_integral_utinyint(#0, 2026), CAST(#1 AS TINYINT), │
+│ __internal_compress_string_uhugeint(#2), #3, #4, #5, #6, #7           │
+│ 33 rows                                                           0µs │
+╰───────────────────────────────────┬───────────────────────────────────╯
+╭─ Projection ──────────────────────┴───────────────────────────────────╮
+│ Projections: il, ay, filial, hadise_sayi, giris_sayi, gelir_azn,      │
+│              ay_payi_pct, gelir                                       │
+│ 33 rows                                                           0µs │
+╰───────────────────────────────────┬───────────────────────────────────╯
+╭─ Projection ──────────────────────┴───────────────────────────────────╮
+│ Projections: #0, #1, #2, #3, #4, #5, #6                               │
+│ 33 rows                                                           0µs │
+╰───────────────────────────────────┬───────────────────────────────────╯
+╭─ Window ──────────────────────────┴───────────────────────────────────╮
+│ Projections:                                                          │
+│ sum(gelir) OVER (PARTITION BY year, month)                            │
+│ 33 rows                                                           0µs │
+╰───────────────────────────────────┬───────────────────────────────────╯
+╭─ Projection ──────────────────────┴───────────────────────────────────╮
+│ Projections: #0, #1, #2, finalize(#3), finalize(#4), finalize(#5)     │
+│ 33 rows                                                           0µs │
+╰───────────────────────────────────┬───────────────────────────────────╯
+╭─ Projection ──────────────────────┴───────────────────────────────────╮
+│ Projections:                                                          │
+│ __internal_decompress_integral_smallint(#0, 2026),                    │
+│ CAST(#1 AS SMALLINT), __internal_decompress_string(#2), #3, #4, #5    │
+│ 33 rows                                                           0µs │
+╰───────────────────────────────────┬───────────────────────────────────╯
+╭─ Hash Group By ───────────────────┴───────────────────────────────────╮
+│ Groups: #0, #1, #2                                                    │
+│ Aggregates: combine_aggr(#3), combine_aggr(#4), combine_aggr(#5)      │
+│ 33 rows                                                           0µs │
+╰───────────────────────────────────┬───────────────────────────────────╯
+╭─ Projection ──────────────────────┴───────────────────────────────────╮
+│ Projections: year, month, #2, #3, #4, #5                              │
+│ 924 rows                                                          0µs │
+╰───────────────────────────────────┬───────────────────────────────────╯
+╭─ Projection ──────────────────────┴───────────────────────────────────╮
+│ Projections:                                                          │
+│ #1, CAST(#0 AS TINYINT), __internal_compress_string_uhugeint(#2), #3, │
+│ #4, #5                                                                │
+│ 924 rows                                                          0µs │
+╰───────────────────────────────────┬───────────────────────────────────╯
+╭─ Hash Join ───────────────────────┴───────────────────────────────────╮
+│ Join Type: INNER                                                      │
+│ Conditions: date_key = #0                                             │
+│ 924 rows                                                          0µs │
+╰───────────────────────────────────┬───────────────────────────────────╯
+                                    ├──────────────────────────────────────────────────────────────────╮
+╭─ Projection ──────────────────────┴───────────────────────────────────╮  ╭─ Projection ──────────────┴───────────────────────────╮
+│ Projections:                                                          │  │ Projections:                                          │
+│ #0, #2, __internal_compress_integral_utinyint(#1, 2026)               │  │ __internal_decompress_integral_integer(#0, 20260101), │
+│ 332 rows                                                          0µs │  │ __internal_decompress_string(#1), #2, #3, #4          │
+╰───────────────────────────────────┬───────────────────────────────────╯  │ 924 rows                                          0µs │
+╭─ Table Scan ──────────────────────┴───────────────────────────────────╮  ╰───────────────────────────┬───────────────────────────╯
+│ Table: w3.main.dim_date                                               │  ╭─ Hash Group By ───────────┴───────────────────────────╮
+│ Type: Sequential Scan                                                 │  │ Groups: #0, #1                                        │
+│ Projections: date_key, year, month                                    │  │ Aggregates: count_star() EXPORT_STATE,                │
+│ Filters: date_key <= 20261128                                         │  │             sum(#2) EXPORT_STATE,                     │
+│ Dynamic Filters:                                                      │  │             sum(#3) EXPORT_STATE                      │
+│ optional: (date_key >= 20260101) AND optional: (date_key <= 20261128) │  │ 924 rows                                          0µs │
+│ Row Groups Scanned: 1 / 1                                             │  ╰───────────────────────────┒┎──────────────────────────╯
+│ 332 rows                                                          0µs │  ╭─ Projection ──────────────┚┖──────────────────────────╮
+╰───────────────────────────────────────────────────────────────────────╯  │ Projections: #0, #3, quantity, amount                 │
+                                                                           │ 25,000 rows                                       0µs │
+                                                                           ╰───────────────────────────┒┎──────────────────────────╯
+                                                                           ╭─ Projection ──────────────┚┖──────────────────────────╮
+                                                                           │ Projections:                                          │
+                                                                           │ __internal_compress_integral_usmallint(#0, 20260101), │
+                                                                           │ #1, #2, __internal_compress_string_uhugeint(#3)       │
+                                                                           │ 25,000 rows                                       0µs │
+                                                                           ╰───────────────────────────┒┎──────────────────────────╯
+                                                                           ╭─ Hash Join ───────────────┚┖──────────────────────────╮
+                                                                           │ Join Type: INNER                                      │
+                                                                           │ Conditions: branch_key = branch_key                   │
+                                                                           │ 25,000 rows                                       0µs │
+                                                                           ╰───────────────────────────┰┰──────────────────────────╯
+                                                                                                       ┃┠───────────────────────────────────────────╮
+                                                                           ╭─ Table Scan ──────────────┚┖──────────────────────────╮  ╭─ Table Scan ┴─────────────╮
+                                                                           │ Table: w3.main.fact_events                            │  │ Table: w3.main.dim_branch │
+                                                                           │ Type: Sequential Scan                                 │  │ Type: Sequential Scan     │
+                                                                           │ Projections: date_key, branch_key, quantity, amount   │  │ Projections: branch_key,  │
+                                                                           │ Dynamic Filters:                                      │  │              branch_name  │
+                                                                           │ optional: branch_key IN PRF(branch_key)               │  │ Row Groups Scanned: 1 / 1 │
+                                                                           │ Row Groups Scanned: 1 / 1                             │  │ 3 rows                0µs │
+                                                                           │ 25,000 rows                                       0µs │  ╰───────────────────────────╯
+                                                                           ╰───────────────────────────────────────────────────────╯
+
+
+### Nöqtəvi filtr — indekssiz
+
+╭─ Summary ───────────╮
+│ Total Time: 0.0007s │
+╰─────────────────────╯
+╭─ Projection ─────────────────────╮
+│ Projections: ziyaret, gelir      │
+│ 1 row                        0µs │
+╰─────────────────┬────────────────╯
+╭─ Ungrouped Aggregate ────────────╮
+│ Aggregates: count_star(),        │
+│             sum_no_overflow(#0)  │
+│ 1 row                        0µs │
+╰─────────────────┒┎───────────────╯
+╭─ Projection ────┚┖───────────────╮
+│ Projections: amount              │
+│ 22 rows                      0µs │
+╰─────────────────┒┎───────────────╯
+╭─ Table Scan ────┚┖───────────────╮
+│ Table: w3.main.fact_events       │
+│ Type: Index Scan                 │
+│ Projections: amount              │
+│ Filters: person_key = 442        │
+│ Row Groups Scanned: 0 / 1        │
+│ 22 rows                      0µs │
+╰──────────────────────────────────╯
+
+
+### Nöqtəvi filtr — idx_fact_person
+
+╭─ Summary ───────────╮
+│ Total Time: 0.0005s │
+╰─────────────────────╯
+╭─ Projection ─────────────────────╮
+│ Projections: ziyaret, gelir      │
+│ 1 row                        0µs │
+╰─────────────────┬────────────────╯
+╭─ Ungrouped Aggregate ────────────╮
+│ Aggregates: count_star(),        │
+│             sum_no_overflow(#0)  │
+│ 1 row                        0µs │
+╰─────────────────┒┎───────────────╯
+╭─ Projection ────┚┖───────────────╮
+│ Projections: amount              │
+│ 22 rows                      0µs │
+╰─────────────────┒┎───────────────╯
+╭─ Table Scan ────┚┖───────────────╮
+│ Table: w3.main.fact_events       │
+│ Type: Index Scan                 │
+│ Projections: amount              │
+│ Filters: person_key = 442        │
+│ Row Groups Scanned: 0 / 1        │
+│ 22 rows                      0µs │
+╰──────────────────────────────────╯
+
+
+### 10M — 1 üzv, indekssiz
+
+╭─ Summary ───────────╮
+│ Total Time: 0.0061s │
+╰─────────────────────╯
+╭─ Projection ─────────────────────╮
+│ Projections: ziyaret, gelir      │
+│ 1 row                        0µs │
+╰─────────────────┬────────────────╯
+╭─ Ungrouped Aggregate ────────────╮
+│ Aggregates: count_star(),        │
+│             sum_no_overflow(#0)  │
+│ 1 row                        0µs │
+╰─────────────────┒┎───────────────╯
+╭─ Projection ────┚┖───────────────╮
+│ Projections: amount              │
+│ 8,800 rows                   0µs │
+╰─────────────────┒┎───────────────╯
+╭─ Table Scan ────┚┖───────────────╮
+│ Table: w3.main.fact_huge         │
+│ Type: Sequential Scan            │
+│ Projections: amount              │
+│ Filters: person_key = 442        │
+│ Row Groups Scanned: 82 / 82      │
+│ 8,800 rows                50.0ms │
+╰──────────────────────────────────╯
+
+
+### 10M — 1 üzv, idx_huge_person
+
+╭─ Summary ───────────╮
+│ Total Time: 0.0262s │
+╰─────────────────────╯
+╭─ Projection ─────────────────────╮
+│ Projections: ziyaret, gelir      │
+│ 1 row                        0µs │
+╰─────────────────┬────────────────╯
+╭─ Ungrouped Aggregate ────────────╮
+│ Aggregates: count_star(),        │
+│             sum_no_overflow(#0)  │
+│ 1 row                        0µs │
+╰─────────────────┒┎───────────────╯
+╭─ Projection ────┚┖───────────────╮
+│ Projections: amount              │
+│ 8,800 rows                   0µs │
+╰─────────────────┒┎───────────────╯
+╭─ Table Scan ────┚┖───────────────╮
+│ Table: w3.main.fact_huge         │
+│ Type: Index Scan                 │
+│ Projections: amount              │
+│ Filters: person_key = 442        │
+│ Row Groups Scanned: 0 / 82       │
+│ 8,800 rows                20.0ms │
+╰──────────────────────────────────╯
